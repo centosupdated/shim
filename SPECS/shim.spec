@@ -1,6 +1,6 @@
 Name:           shim
 Version:        0.7
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        First-stage UEFI bootloader
 
 License:        BSD
@@ -10,18 +10,34 @@ Source1:	securebootca.cer
 
 # incorporate mokutil for packaging simplicity
 %global mokutilver 0.2.0
-Source2:	https://github.com/lcp/mokutil/archive/mokutil-%{mokutilver}.tar.bz2
+Source2:	https://github.com/lcp/mokutil/archive/mokutil-%{mokutilver}.tar.gz
 
 # currently here's what's in our dbx:
 # nothing.
 #Source3:	dbx.esl
-%global lockdownver 0.3
-Source4:	https://github.com/vathpela/lockdown/archive/%{lockdownver}.tar.gz
-Source5:	DB.auth
-Source6:	KEK.auth
-Source7:	PK.auth
-Patch0000:	0001-Fix-path-generation-for-Dhcpv4-bootloader.patch
-Patch0002:	0001-Lengths-that-might-be-1-can-t-be-unsigned-Peter.patch
+Patch0001: 0001-fix-verify_mok.patch
+Patch0002: 0002-shim.c-Add-support-for-hashing-relocation-of-32-bit-.patch
+Patch0003: 0003-netboot.h-fix-build-error-on-32-bit-systems.patch
+Patch0004: 0004-properly-compile-OpenSSL-in-32-bit-mode.patch
+Patch0005: 0005-fallback.c-fix-32-bit-compilation.patch
+Patch0006: 0006-fix-fallback.so-build-dependency.patch
+Patch0007: 0007-propagate-some-path-variables.patch
+Patch0008: 0008-allow-32-bit-compilation-with-64-bit-compiler.patch
+Patch0009: 0009-shim-improve-error-messages.patch
+Patch0010: 0010-Clarify-meaning-of-insecure_mode.patch
+Patch0011: 0011-Don-t-hook-system-services-if-shim-has-no-built-in-k.patch
+Patch0012: 0012-Fix-path-generation-for-Dhcpv4-bootloader.patch
+Patch0013: 0013-Lengths-that-might-be-1-can-t-be-unsigned-Peter.patch
+Patch0014: 0014-Fix-wrong-sizeof.patch
+Patch0015: 0015-Initialize-entries-before-we-pass-it-to-another-func.patch
+Patch0016: 0016-Rewrite-directory-traversal-allocation-path-so-cover.patch
+Patch0017: 0017-Error-check-the-right-thing-in-get_variable_attr-whe.patch
+Patch0018: 0018-fallback-For-HD-device-paths-use-just-the-media-node.patch
+Patch0019: 0019-fallback-Attempt-to-re-use-existing-entries-when-pos.patch
+Patch0020: 0001-Add-a-preliminary-test-plan.patch
+Patch0021: 0002-Fix-a-part-of-the-test-plan-that-was-out-of-order.patch
+Patch0022: 0003-Allow-fallback-to-use-the-system-s-LoadImage-StartIm.patch
+Patch0023: 0001-Actually-reflect-the-upstream-commit-this-patchset-g.patch
 
 BuildRequires: git openssl-devel openssl
 BuildRequires: pesign >= 0.106-1
@@ -29,6 +45,9 @@ BuildRequires: gnu-efi = 3.0u, gnu-efi-devel = 3.0u
 
 # for xxd
 BuildRequires: vim-common
+
+# for mokutil's configure
+BuildRequires: autoconf automake
 
 # Shim uses OpenSSL, but cannot use the system copy as the UEFI ABI is not
 # compatible with SysV (there's no red zone under UEFI) and there isn't a
@@ -69,7 +88,6 @@ Utilities for managing the "Machine's Own Keys" list.
 %prep
 %setup -q
 %setup -q -a 2 -D -T
-%setup -q -a 4 -D -T
 
 git init
 git config user.email "shim-owner@fedoraproject.org"
@@ -86,14 +104,9 @@ fi
 # MAKEFLAGS="$MAKEFLAGS VENDOR_DBX_FILE=%{SOURCE3}"
 make 'DEFAULT_LOADER=\\\\grubx64.efi' ${MAKEFLAGS} shim.efi MokManager.efi fallback.efi
 cd mokutil-%{mokutilver}
+./autogen.sh
 %configure
 make %{?_smp_mflags}
-cd ../lockdown-%{lockdownver}/
-cp %{SOURCE5} %{SOURCE6} %{SOURCE7} ./
-xxd -i DB.auth > DB.h
-xxd -i KEK.auth > KEK.h
-xxd -i PK.auth > PK.h
-make DB_FILE=%{SOURCE5} KEK_FILE=%{SOURCE6} PK_FILE=%{SOURCE7} lockdown.efi
 
 %install
 rm -rf $RPM_BUILD_ROOT
@@ -105,8 +118,6 @@ install -m 0644 fallback.efi $RPM_BUILD_ROOT%{_datadir}/shim/fallback.efi
 install -m 0644 MokManager.efi $RPM_BUILD_ROOT%{_datadir}/shim/MokManager.efi
 cd mokutil-%{mokutilver}
 make PREFIX=%{_prefix} LIBDIR=%{_libdir} DESTDIR=%{buildroot} install
-cd ../lockdown-%{lockdownver}
-install -m 0644 lockdown.efi $RPM_BUILD_ROOT%{_datadir}/shim/lockdown.efi
 
 %files -n shim-unsigned
 %doc
@@ -118,6 +129,11 @@ install -m 0644 lockdown.efi $RPM_BUILD_ROOT%{_datadir}/shim/lockdown.efi
 /usr/share/man/man1/mokutil.1.gz
 
 %changelog
+* Tue Feb 18 2014 Peter Jones <pjones@redhat.com> - 0.7-5
+- Update for production signing
+  Resolves: rhbz#1064424
+  Related: rhbz#1064449
+
 * Thu Nov 21 2013 Peter Jones <pjones@redhat.com> - 0.7-4
 - Make dhcpv4 paths work better when netbooting.
   Resolves: rhbz#1032583
