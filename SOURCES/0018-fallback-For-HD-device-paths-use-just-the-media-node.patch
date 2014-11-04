@@ -1,7 +1,7 @@
 From dfd6c73a212f8cf6b32ce74807de9a08a87f0b79 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Fri, 31 Jan 2014 10:30:24 -0500
-Subject: [PATCH 18/19] [fallback] For HD() device paths, use just the media
+Subject: [PATCH 18/74] [fallback] For HD() device paths, use just the media
  node and later.
 
 UEFI 2.x section 3.1.2 provides for "short-form device path", where the
@@ -215,5 +215,5 @@ index ba864ee..a12bb74 100644
  	return rc;
  }
 -- 
-1.8.5.3
+1.9.3
 

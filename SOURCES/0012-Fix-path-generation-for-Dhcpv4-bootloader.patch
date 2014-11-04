@@ -1,7 +1,7 @@
 From e62b69a5b0b87c6df7a4fc23906134945309e927 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Wed, 20 Nov 2013 12:20:23 -0500
-Subject: [PATCH 12/19] Fix path generation for Dhcpv4 bootloader.
+Subject: [PATCH 12/74] Fix path generation for Dhcpv4 bootloader.
 
 Right now we always look for e.g. "\grubx64.efi", which is completely
 wrong.  This makes it look for the path shim was loaded from and modify
@@ -120,5 +120,5 @@ index a83c82a..1732dc7 100644
  }
  
 -- 
-1.8.5.3
+1.9.3
 

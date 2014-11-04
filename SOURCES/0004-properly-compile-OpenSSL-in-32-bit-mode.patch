@@ -1,7 +1,7 @@
 From c5ed2dfa5d9c2d5de33db290ae8cc237342dbc4c Mon Sep 17 00:00:00 2001
 From: Andrey Petrov <andrey.petrov@intel.com>
 Date: Mon, 11 Nov 2013 13:46:42 -0800
-Subject: [PATCH 04/19] properly compile OpenSSL in 32-bit mode
+Subject: [PATCH 04/74] properly compile OpenSSL in 32-bit mode
 
 Change-Id: Iff3ee5ae0f0b95b282b99a23e465723b4e9f6104
 Signed-off-by: Andrey Petrov <andrey.petrov@intel.com>
@@ -30,5 +30,5 @@ index c93d5af..3d5a87c 100644
  LDFLAGS		= -nostdlib -znocombreloc
  
 -- 
-1.8.5.3
+1.9.3
 

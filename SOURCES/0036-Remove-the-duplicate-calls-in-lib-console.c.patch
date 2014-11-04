@@ -1,0 +1,35 @@
+From 8bd7bad4b77bb99c3978d328ee54e64a53b4dcfc Mon Sep 17 00:00:00 2001
+From: Gary Ching-Pang Lin <glin@suse.com>
+Date: Thu, 31 Oct 2013 17:55:17 +0800
+Subject: [PATCH 36/74] Remove the duplicate calls in lib/console.c
+
+Signed-off-by: Gary Ching-Pang Lin <glin@suse.com>
+---
+ lib/console.c | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/lib/console.c b/lib/console.c
+index 41ed83a..83ee679 100644
+--- a/lib/console.c
++++ b/lib/console.c
+@@ -176,8 +176,6 @@ console_print_box(CHAR16 *str_arr[], int highlight)
+ 	console_get_keystroke(&key);
+ 
+ 	uefi_call_wrapper(co->EnableCursor, 2, co, SavedConsoleMode.CursorVisible);
+-
+-	uefi_call_wrapper(co->EnableCursor, 2, co, SavedConsoleMode.CursorVisible);
+ 	uefi_call_wrapper(co->SetCursorPosition, 3, co, SavedConsoleMode.CursorColumn, SavedConsoleMode.CursorRow);
+ 	uefi_call_wrapper(co->SetAttribute, 2, co, SavedConsoleMode.Attribute);
+ }
+@@ -273,8 +271,6 @@ console_select(CHAR16 *title[], CHAR16* selectors[], int start)
+ 		   && k.UnicodeChar == CHAR_CARRIAGE_RETURN));
+ 
+ 	uefi_call_wrapper(co->EnableCursor, 2, co, SavedConsoleMode.CursorVisible);
+-
+-	uefi_call_wrapper(co->EnableCursor, 2, co, SavedConsoleMode.CursorVisible);
+ 	uefi_call_wrapper(co->SetCursorPosition, 3, co, SavedConsoleMode.CursorColumn, SavedConsoleMode.CursorRow);
+ 	uefi_call_wrapper(co->SetAttribute, 2, co, SavedConsoleMode.Attribute);
+ 
+-- 
+1.9.3
+

@@ -1,0 +1,131 @@
+From 04cba93d64b5ffd3a05be82aacea5c2b2d0ea94c Mon Sep 17 00:00:00 2001
+From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
+Date: Tue, 12 Aug 2014 15:33:21 +0200
+Subject: [PATCH 48/74] Add support for 64-bit ARM (AArch64)
+
+This adds support for building the shim for a 64-bit ARM UEFI environment.
+
+Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
+---
+ Cryptlib/OpenSSL/Makefile |  3 +++
+ Makefile                  | 10 ++++++++
+ elf_aarch64_efi.lds       | 65 +++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 78 insertions(+)
+ create mode 100644 elf_aarch64_efi.lds
+
+diff --git a/Cryptlib/OpenSSL/Makefile b/Cryptlib/OpenSSL/Makefile
+index 9097580..17b5695 100644
+--- a/Cryptlib/OpenSSL/Makefile
++++ b/Cryptlib/OpenSSL/Makefile
+@@ -12,6 +12,9 @@ ifeq ($(ARCH),ia32)
+ 	CFLAGS	+= -mno-mmx -mno-sse -mno-red-zone -maccumulate-outgoing-args \
+ 		-m32 -DTHIRTY_TWO_BIT
+ endif
++ifeq ($(ARCH),aarch64)
++	CFLAGS	+= -O2 -DSIXTY_FOUR_BIT_LONG -ffreestanding -I$(shell $(CC) -print-file-name=include)
++endif
+ LDFLAGS		= -nostdlib -znocombreloc
+ 
+ TARGET		= libopenssl.a
+diff --git a/Makefile b/Makefile
+index f65bb3b..3529b45 100644
+--- a/Makefile
++++ b/Makefile
+@@ -37,6 +37,10 @@ ifeq ($(ARCH),ia32)
+ 	CFLAGS	+= -mno-mmx -mno-sse -mno-red-zone -nostdinc -maccumulate-outgoing-args -m32
+ endif
+ 
++ifeq ($(ARCH),aarch64)
++	CFLAGS	+= -ffreestanding -I$(shell $(CC) -print-file-name=include)
++endif
++
+ ifneq ($(origin VENDOR_CERT_FILE), undefined)
+ 	CFLAGS += -DVENDOR_CERT_FILE=\"$(VENDOR_CERT_FILE)\"
+ endif
+@@ -108,6 +112,12 @@ Cryptlib/OpenSSL/libopenssl.a:
+ lib/lib.a:
+ 	$(MAKE) -C lib
+ 
++ifeq ($(ARCH),aarch64)
++FORMAT		:= -O binary
++SUBSYSTEM	:= 0xa
++LDFLAGS		+= --defsym=EFI_SUBSYSTEM=$(SUBSYSTEM)
++endif
++
+ FORMAT		?= --target efi-app-$(ARCH)
+ 
+ %.efi: %.so
+diff --git a/elf_aarch64_efi.lds b/elf_aarch64_efi.lds
+new file mode 100644
+index 0000000..9c9a055
+--- /dev/null
++++ b/elf_aarch64_efi.lds
+@@ -0,0 +1,65 @@
++OUTPUT_FORMAT("elf64-littleaarch64", "elf64-littleaarch64", "elf64-littleaarch64")
++OUTPUT_ARCH(aarch64)
++ENTRY(_start)
++SECTIONS
++{
++  .text 0x0 : {
++    *(.text.head)
++    *(.text)
++    *(.text.*)
++    *(.gnu.linkonce.t.*)
++    *(.srodata)
++    *(.rodata*)
++    . = ALIGN(16);
++    _etext = .;
++  }
++  .dynamic  : { *(.dynamic) }
++  .data :
++  {
++   *(.sdata)
++   *(.data)
++   *(.data1)
++   *(.data.*)
++   *(.got.plt)
++   *(.got)
++
++   /* the EFI loader doesn't seem to like a .bss section, so we stick
++      it all into .data: */
++   . = ALIGN(16);
++   _bss = .;
++   *(.sbss)
++   *(.scommon)
++   *(.dynbss)
++   *(.bss)
++   *(COMMON)
++   . = ALIGN(16);
++   _bss_end = .;
++  }
++
++  . = ALIGN(4096);
++  .vendor_cert :
++  {
++    *(.vendor_cert)
++  }
++  . = ALIGN(4096);
++
++  .rela.dyn : { *(.rela.dyn) }
++  .rela.plt : { *(.rela.plt) }
++  .rela.got : { *(.rela.got) }
++  .rela.data : { *(.rela.data) *(.rela.data*) }
++  _edata = .;
++  _data_size = . - _etext;
++
++  . = ALIGN(4096);
++  .dynsym   : { *(.dynsym) }
++  . = ALIGN(4096);
++  .dynstr   : { *(.dynstr) }
++  . = ALIGN(4096);
++  /DISCARD/ :
++  {
++    *(.rel.reloc)
++    *(.eh_frame)
++    *(.note.GNU-stack)
++  }
++  .comment 0 : { *(.comment) }
++}
+-- 
+1.9.3
+

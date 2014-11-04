@@ -1,7 +1,7 @@
 From 293f28d1fe3921c5348c60948b4dedcef5042d5b Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Fri, 15 Nov 2013 10:55:37 -0500
-Subject: [PATCH 17/19] Error check the right thing in get_variable_attr() when
+Subject: [PATCH 17/74] Error check the right thing in get_variable_attr() when
  allocating.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
@@ -23,5 +23,5 @@ index 81bd34d..3a9735e 100644
  	
  	efi_status = uefi_call_wrapper(RT->GetVariable, 5, var, &owner,
 -- 
-1.8.5.3
+1.9.3
 

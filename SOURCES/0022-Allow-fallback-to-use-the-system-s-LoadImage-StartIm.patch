@@ -1,7 +1,8 @@
 From 06495f692fa748a553ffbde8bfae2974d8c791c0 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Fri, 14 Feb 2014 15:38:25 -0500
-Subject: [PATCH 3/3] Allow fallback to use the system's LoadImage/StartImage .
+Subject: [PATCH 22/74] Allow fallback to use the system's LoadImage/StartImage
+ .
 
 Track use of the system's LoadImage(), and when the next StartImage()
 call is for an image the system verified, allow that to count as
@@ -245,5 +246,5 @@ index cf93d65..0e18d38 100644
  	 * Remove our hooks from system services.
  	 */
 -- 
-1.8.5.3
+1.9.3
 

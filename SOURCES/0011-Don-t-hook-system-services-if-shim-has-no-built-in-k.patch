@@ -1,7 +1,7 @@
 From 8b48ec5c70cd97d37f48581a4eab8139c1a95a1f Mon Sep 17 00:00:00 2001
 From: Matthew Garrett <matthew.garrett@nebula.com>
 Date: Tue, 19 Nov 2013 10:15:55 -0500
-Subject: [PATCH 11/19] Don't hook system services if shim has no built-in keys
+Subject: [PATCH 11/74] Don't hook system services if shim has no built-in keys
 
 Shim should only need to enforce its security policy when its launching
 binaries signed with its built-in key. Binaries signed by keys in db or
@@ -38,5 +38,5 @@ index 524f5fc..cf93d65 100644
  
  	/*
 -- 
-1.8.5.3
+1.9.3
 

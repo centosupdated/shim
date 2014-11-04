@@ -1,7 +1,7 @@
 From af25679e166da9bd32a0ed7fbf67a408dda7f71a Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Fri, 15 Nov 2013 09:21:53 -0500
-Subject: [PATCH 14/19] Fix wrong sizeof().
+Subject: [PATCH 14/74] Fix wrong sizeof().
 
 CHAR16* vs CHAR16**, so the result is the same on all platforms.
 
@@ -26,5 +26,5 @@ index 51de4e0..7337834 100644
  		return EFI_OUT_OF_RESOURCES;
  	}
 -- 
-1.8.5.3
+1.9.3
 

@@ -1,20 +1,21 @@
 Name:           shim
 Version:        0.7
-Release:        5%{?dist}
+Release:        8%{?dist}
 Summary:        First-stage UEFI bootloader
 
 License:        BSD
 URL:            http://www.codon.org.uk/~mjg59/shim/
-Source0:	https://github.com/mjg59/shim/archive/%{version}.tar.gz
+Source0:	https://github.com/mjg59/shim/releases/download/%{version}/shim-%{version}.tar.bz2
 Source1:	securebootca.cer
 
 # incorporate mokutil for packaging simplicity
 %global mokutilver 0.2.0
 Source2:	https://github.com/lcp/mokutil/archive/mokutil-%{mokutilver}.tar.gz
-
 # currently here's what's in our dbx:
 # nothing.
 #Source3:	dbx.esl
+Source4:	rhtest.cer
+
 Patch0001: 0001-fix-verify_mok.patch
 Patch0002: 0002-shim.c-Add-support-for-hashing-relocation-of-32-bit-.patch
 Patch0003: 0003-netboot.h-fix-build-error-on-32-bit-systems.patch
@@ -34,10 +35,61 @@ Patch0016: 0016-Rewrite-directory-traversal-allocation-path-so-cover.patch
 Patch0017: 0017-Error-check-the-right-thing-in-get_variable_attr-whe.patch
 Patch0018: 0018-fallback-For-HD-device-paths-use-just-the-media-node.patch
 Patch0019: 0019-fallback-Attempt-to-re-use-existing-entries-when-pos.patch
-Patch0020: 0001-Add-a-preliminary-test-plan.patch
-Patch0021: 0002-Fix-a-part-of-the-test-plan-that-was-out-of-order.patch
-Patch0022: 0003-Allow-fallback-to-use-the-system-s-LoadImage-StartIm.patch
-Patch0023: 0001-Actually-reflect-the-upstream-commit-this-patchset-g.patch
+Patch0020: 0020-Add-a-preliminary-test-plan.patch
+Patch0021: 0021-Add-a-failure-case-to-the-test-plan-and-fix-an-order.patch
+Patch0022: 0022-Allow-fallback-to-use-the-system-s-LoadImage-StartIm.patch
+Patch0023: 0023-additional-bounds-checking-on-section-sizes.patch
+Patch0024: 0024-Kees-patch-missed-the-offset-adjustment-to-PEHdr.patch
+Patch0025: 0025-Get-rid-of-SectionCache-in-generate_hash-it-is-unuse.patch
+Patch0026: 0026-fallback-Avoid-duplicate-old-BootOrder.patch
+Patch0027: 0027-fallback-Fix-the-data-size-for-boot-option-compariso.patch
+Patch0028: 0028-fallback-Try-to-boot-the-first-boot-option-anyway.patch
+Patch0029: 0029-Fetch-the-netboot-image-from-the-same-device.patch
+Patch0030: 0030-Check-the-first-4-bytes-of-the-certificate.patch
+Patch0031: 0031-Remove-grubpath-in-generate_path.patch
+Patch0032: 0032-MokManager-delete-the-BS-NV-variables-the-right-way.patch
+Patch0033: 0033-MokManager-handle-the-error-status-from-ReadKeyStrok.patch
+Patch0034: 0034-Exclude-ca.crt-while-signing-EFI-images.patch
+Patch0035: 0035-No-newline-for-console_notify.patch
+Patch0036: 0036-Remove-the-duplicate-calls-in-lib-console.c.patch
+Patch0037: 0037-Silence-the-functions-of-shim-protocol.patch
+Patch0038: 0038-Free-the-string-from-DevicePathToStr.patch
+Patch0039: 0039-Explain-the-logic-in-secure_mode-better.patch
+Patch0040: 0040-Check-the-secure-variables-with-the-lib-functions.patch
+Patch0041: 0041-Make-sure-we-default-to-assuming-we-re-locked-down.patch
+Patch0042: 0042-Simplify-the-checking-of-SB-and-DB-states.patch
+Patch0043: 0043-Update-openssl-to-0.9.8za.patch
+Patch0044: 0044-Replace-build-instructions-in-README-with-something-.patch
+Patch0045: 0045-CryptLib-undefine-va_arg-and-friends-before-redefini.patch
+Patch0046: 0046-unhook_system_services-bail-on-systab-NULL.patch
+Patch0047: 0047-Factor-out-x86-isms-and-add-cross-compile-support.patch
+Patch0048: 0048-Add-support-for-64-bit-ARM-AArch64.patch
+Patch0049: 0049-Add-support-for-32-bit-ARM.patch
+Patch0050: 0050-Update-openssl-to-0.9.8zb.patch
+Patch0051: 0051-Fix-typo-from-Ard-s-old-tree-32-bit-ARM-patch.patch
+Patch0052: 0052-Handle-empty-.reloc-section-in-PE-COFF-loader.patch
+Patch0053: 0053-Don-t-name-something-exit.patch
+Patch0054: 0054-Make-sure-we-don-t-try-to-load-a-binary-from-a-diffe.patch
+Patch0055: 0055-Actually-refer-to-the-base-relocation-table-of-our-l.patch
+Patch0056: 0056-Make-64-on-32-maybe-work-on-x86_64.patch
+Patch0057: 0057-Validate-computed-hash-bases-hash-sizes-more-thoroug.patch
+Patch0058: 0058-Don-t-call-AuthenticodeVerify-if-vendor_cert_size-is.patch
+Patch0059: 0059-Fix-our-in_protocol-printing.patch
+Patch0060: 0060-Generate-a-sane-PE-header-on-shim-fallback-and-MokMa.patch
+Patch0061: 0061-Do-the-same-for-ia32.patch
+Patch0062: 0062-Make-list_keys-index-variables-all-be-signed.patch
+Patch0063: 0063-Revert-header-changes.patch
+Patch0064: 0064-Actually-find-the-relocations-correctly-and-process-.patch
+Patch0065: 0065-Don-t-append-an-empty-cert-list-to-MokListRT-if-vend.patch
+Patch0066: 0066-Fix-some-minor-testplan-errors.patch
+Patch0067: 0067-Don-t-verify-images-with-the-empty-build-key.patch
+Patch0068: 0068-Cryptlib-remove-the-unused-files.patch
+Patch0069: 0069-Another-testplan-error.patch
+Patch0070: 0070-shim-buffer-overflow-on-ipv6-option-parsing.patch
+Patch0071: 0071-OOB-access-when-parsing-MOK-List-Certificates-on-MOK.patch
+Patch0072: 0072-Make-another-integer-compare-be-signed-unsigned-safe.patch
+Patch0073: 0073-Use-Werror-sign-compare.patch
+Patch0074: 0074-Correctly-reject-bad-tftp-addresses-earlier-rather-t.patch
 
 BuildRequires: git openssl-devel openssl
 BuildRequires: pesign >= 0.106-1
@@ -59,6 +111,13 @@ Provides: bundled(openssl) = 0.9.8w
 # protocol. The only one of those we currently wish to support is 64-bit x86.
 # Adding further platforms will require adding appropriate relocation code.
 ExclusiveArch: x86_64
+
+%ifarch x86_64
+%global efiarch x64
+%endif
+%ifarch aarch64
+%global efiarch aa64
+%endif
 
 # Figure out the right file path to use
 %if 0%{?rhel}
@@ -90,19 +149,27 @@ Utilities for managing the "Machine's Own Keys" list.
 %setup -q -a 2 -D -T
 
 git init
-git config user.email "shim-owner@fedoraproject.org"
-git config user.name "Fedora Ninjas"
+git config user.email "example@example.com"
+git config user.name "rpmbuild -bp"
 git add .
 git commit -a -q -m "%{version} baseline."
-git am %{patches} </dev/null
+git am --ignore-whitespace %{patches} </dev/null
+git config --unset user.email
+git config --unset user.name
 
 %build
 MAKEFLAGS=""
+%ifarch aarch64
+if [ -f "%{SOURCE4}" ]; then
+	MAKEFLAGS="VENDOR_CERT_FILE=%{SOURCE4}"
+fi
+%else
 if [ -f "%{SOURCE1}" ]; then
 	MAKEFLAGS="VENDOR_CERT_FILE=%{SOURCE1}"
 fi
+%endif
 # MAKEFLAGS="$MAKEFLAGS VENDOR_DBX_FILE=%{SOURCE3}"
-make 'DEFAULT_LOADER=\\\\grubx64.efi' ${MAKEFLAGS} shim.efi MokManager.efi fallback.efi
+make 'DEFAULT_LOADER=\\\\grub%{efiarch}.efi' ${MAKEFLAGS} shim.efi MokManager.efi fallback.efi
 cd mokutil-%{mokutilver}
 ./autogen.sh
 %configure
@@ -129,6 +196,20 @@ make PREFIX=%{_prefix} LIBDIR=%{_libdir} DESTDIR=%{buildroot} install
 /usr/share/man/man1/mokutil.1.gz
 
 %changelog
+* Tue Sep 30 2014 Peter Jones <pjones@redhat.com> - 0.7-8
+- out-of-bounds memory read flaw in DHCPv6 packet processing
+  Resolves: CVE-2014-3675
+- heap-based buffer overflow flaw in IPv6 address parsing
+  Resolves: CVE-2014-3676
+- memory corruption flaw when processing Machine Owner Keys (MOKs)
+  Resolves: CVE-2014-3677
+
+* Tue Sep 23 2014 Peter Jones <pjones@redhat.com> - 0.7-7
+- Use the right key for ARM Aarch64.
+
+* Sun Sep 21 2014 Peter Jones <pjones@redhat.com> - 0.7-6
+- Preliminary build for ARM Aarch64.
+
 * Tue Feb 18 2014 Peter Jones <pjones@redhat.com> - 0.7-5
 - Update for production signing
   Resolves: rhbz#1064424

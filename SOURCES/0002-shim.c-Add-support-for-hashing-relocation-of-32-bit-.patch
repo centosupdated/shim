@@ -1,7 +1,7 @@
 From 8e9d3af7b108cc76ce18017b3f58ad4b2e60989f Mon Sep 17 00:00:00 2001
 From: Mohanraj S <mohanrajx.sakkaraiappan@intel.com>
 Date: Tue, 27 Aug 2013 09:27:00 -0700
-Subject: [PATCH 02/19] shim.c: Add support for hashing/relocation of 32-bit
+Subject: [PATCH 02/74] shim.c: Add support for hashing/relocation of 32-bit
  binaries
 
 Change-Id: Ib93305f7f1691d1b142567507df1058de62dde06
@@ -171,5 +171,5 @@ index dcb36d0..a043779 100644
  	if (context->ImageSize < context->SizeOfHeaders) {
  		Print(L"Invalid image\n");
 -- 
-1.8.5.3
+1.9.3
 

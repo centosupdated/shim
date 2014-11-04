@@ -1,7 +1,7 @@
 From 476d376ed08e1431bf7e20bf47ea3fc6c36dd168 Mon Sep 17 00:00:00 2001
 From: Andrew Boie <andrew.p.boie@intel.com>
 Date: Mon, 11 Nov 2013 16:15:39 -0800
-Subject: [PATCH 07/19] propagate some path variables
+Subject: [PATCH 07/74] propagate some path variables
 
 If these are overridden on the command line, pass them along to
 the sub-makes.
@@ -34,5 +34,5 @@ index 2eab862..d619ff4 100644
  %.efi: %.so
  	objcopy -j .text -j .sdata -j .data \
 -- 
-1.8.5.3
+1.9.3
 

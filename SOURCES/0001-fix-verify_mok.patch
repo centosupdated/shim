@@ -1,7 +1,7 @@
 From 11495d4019d44dce1487939f91f7d751ffbb9730 Mon Sep 17 00:00:00 2001
 From: Andrew Boie <andrew.p.boie@intel.com>
 Date: Mon, 15 Apr 2013 14:11:17 -0700
-Subject: [PATCH 01/19] fix verify_mok()
+Subject: [PATCH 01/74] fix verify_mok()
 
 () Fix the return value semantics. If the MokList doesn't
 exist, we are OK. If the MokList was compromised but we
@@ -50,5 +50,5 @@ index 23dd0ee..dcb36d0 100644
  	/*
  	 * Ensure that the binary isn't blacklisted
 -- 
-1.8.5.3
+1.9.3
 

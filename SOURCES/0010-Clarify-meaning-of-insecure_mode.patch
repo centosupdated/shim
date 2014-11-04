@@ -1,7 +1,7 @@
 From d95b24bd02cf41cca9adebd95f10609d6424d2b3 Mon Sep 17 00:00:00 2001
 From: Matthew Garrett <matthew.garrett@nebula.com>
 Date: Tue, 19 Nov 2013 10:09:13 -0500
-Subject: [PATCH 10/19] Clarify meaning of insecure_mode
+Subject: [PATCH 10/74] Clarify meaning of insecure_mode
 
 insecure_mode was intended to indicate that the user had explicity disabled
 checks with mokutil, which means it wasn't the opposite of secure_mode().
@@ -95,5 +95,5 @@ index 9ae1936..524f5fc 100644
  		 * Install our hooks for ExitBootServices() and StartImage()
  		 */
 -- 
-1.8.5.3
+1.9.3
 

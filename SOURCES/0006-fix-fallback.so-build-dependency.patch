@@ -1,7 +1,7 @@
 From 06e15d762966d4224f7e54480b9213c4dcf1fe35 Mon Sep 17 00:00:00 2001
 From: Andrew Boie <andrew.p.boie@intel.com>
 Date: Mon, 11 Nov 2013 16:14:22 -0800
-Subject: [PATCH 06/19] fix fallback.so build dependency
+Subject: [PATCH 06/74] fix fallback.so build dependency
 
 Exposed during parallel builds
 
@@ -25,5 +25,5 @@ index a22c6b3..2eab862 100644
  
  MokManager.o: $(MOK_SOURCES)
 -- 
-1.8.5.3
+1.9.3
 

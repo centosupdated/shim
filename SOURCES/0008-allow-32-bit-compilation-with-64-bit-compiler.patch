@@ -1,7 +1,7 @@
 From 9712a7e77dc12f7569858b81d620d85301f50ede Mon Sep 17 00:00:00 2001
 From: Andrew Boie <andrew.p.boie@intel.com>
 Date: Mon, 11 Nov 2013 16:17:20 -0800
-Subject: [PATCH 08/19] allow 32-bit compilation with 64-bit compiler
+Subject: [PATCH 08/74] allow 32-bit compilation with 64-bit compiler
 
 Also removed unused LIB_PATH from some Makefiles.
 
@@ -86,5 +86,5 @@ index adb0347..a9c9cf6 100644
  lib.a: $(LIBFILES)
  	ar rcs lib.a $(LIBFILES)
 -- 
-1.8.5.3
+1.9.3
 

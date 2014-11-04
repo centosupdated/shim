@@ -1,7 +1,7 @@
 From 894a2738d6c843a7b51245fb92bb2f835901e613 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Fri, 31 Jan 2014 10:31:10 -0500
-Subject: [PATCH 19/19] [fallback] Attempt to re-use existing entries when
+Subject: [PATCH 19/74] [fallback] Attempt to re-use existing entries when
  possible.
 
 Some firmwares seem to ignore our boot entries and put their fallback
@@ -143,5 +143,5 @@ index a12bb74..44638ec 100644
  	if (EFI_ERROR(rc)) {
  		Print(L"Error: could not find boot options: %d\n", rc);
 -- 
-1.8.5.3
+1.9.3
 

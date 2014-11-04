@@ -1,7 +1,7 @@
 From d74ab697f7f20418eeb09f0291cc480d43241dea Mon Sep 17 00:00:00 2001
 From: Andrew Boie <andrew.p.boie@intel.com>
 Date: Mon, 11 Nov 2013 16:12:23 -0800
-Subject: [PATCH 05/19] fallback.c: fix 32-bit compilation
+Subject: [PATCH 05/74] fallback.c: fix 32-bit compilation
 
 fh->Read expects pointer to 32-bit int, use UINTN
 
@@ -34,5 +34,5 @@ index 82ddbf2..c875144 100644
  	rc = get_file_size(fh2, &len);
  	if (EFI_ERROR(rc)) {
 -- 
-1.8.5.3
+1.9.3
 
