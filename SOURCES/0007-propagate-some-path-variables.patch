@@ -1,0 +1,38 @@
+From 476d376ed08e1431bf7e20bf47ea3fc6c36dd168 Mon Sep 17 00:00:00 2001
+From: Andrew Boie <andrew.p.boie@intel.com>
+Date: Mon, 11 Nov 2013 16:15:39 -0800
+Subject: [PATCH 07/74] propagate some path variables
+
+If these are overridden on the command line, pass them along to
+the sub-makes.
+
+Change-Id: I531ccb5d2f5e4be8e99d4892cdcfffffc1ad9877
+Signed-off-by: Andrew Boie <andrew.p.boie@intel.com>
+---
+ Makefile | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 2eab862..d619ff4 100644
+--- a/Makefile
++++ b/Makefile
+@@ -92,13 +92,13 @@ MokManager.so: $(MOK_OBJS) Cryptlib/libcryptlib.a Cryptlib/OpenSSL/libopenssl.a
+ 	$(LD) -o $@ $(LDFLAGS) $^ $(EFI_LIBS) lib/lib.a
+ 
+ Cryptlib/libcryptlib.a:
+-	$(MAKE) -C Cryptlib
++	$(MAKE) -C Cryptlib EFI_PATH=$(EFI_PATH) EFI_INCLUDE=$(EFI_INCLUDE) ARCH=$(ARCH)
+ 
+ Cryptlib/OpenSSL/libopenssl.a:
+-	$(MAKE) -C Cryptlib/OpenSSL
++	$(MAKE) -C Cryptlib/OpenSSL EFI_PATH=$(EFI_PATH) EFI_INCLUDE=$(EFI_INCLUDE) ARCH=$(ARCH) 
+ 
+ lib/lib.a:
+-	$(MAKE) -C lib EFI_PATH=$(EFI_PATH)
++	$(MAKE) -C lib EFI_PATH=$(EFI_PATH) EFI_INCLUDE=$(EFI_INCLUDE) ARCH=$(ARCH)
+ 
+ %.efi: %.so
+ 	objcopy -j .text -j .sdata -j .data \
+-- 
+1.9.3
+

@@ -1,0 +1,30 @@
+From 4dbef508ab6359e8ca14df53b83f970bdeec17ba Mon Sep 17 00:00:00 2001
+From: Peter Jones <pjones@redhat.com>
+Date: Fri, 15 Nov 2013 09:24:01 -0500
+Subject: [PATCH 15/74] Initialize entries before we pass it to another
+ function.
+
+Coverity scan noticed that entries is uninitialized when we pass its
+location to another function.
+
+Signed-off-by: Peter Jones <pjones@redhat.com>
+---
+ lib/simple_file.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/simple_file.c b/lib/simple_file.c
+index 3af0ec8..d345d87 100644
+--- a/lib/simple_file.c
++++ b/lib/simple_file.c
+@@ -415,7 +415,7 @@ simple_file_selector(EFI_HANDLE *im, CHAR16 **title, CHAR16 *name,
+ 		     CHAR16 *filter, CHAR16 **result)
+ {
+ 	EFI_STATUS status;
+-	CHAR16 **entries;
++	CHAR16 **entries = NULL;
+ 	EFI_FILE_INFO *dmp;
+ 	int count, select, len;
+ 	CHAR16 *newname, *selected;
+-- 
+1.9.3
+
