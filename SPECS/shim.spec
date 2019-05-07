@@ -5,7 +5,7 @@
 
 Name:		shim
 Version:	15
-Release:	5%{?dist}
+Release:	8%{?dist}
 Summary:	First-stage UEFI bootloader
 License:	BSD
 URL:		https://github.com/rhboot/shim/
@@ -106,6 +106,18 @@ install -m 0700 %{shimefi} $RPM_BUILD_ROOT%{efi_esp_dir}/shim.efi
 %endif
 
 %changelog
+* Fri Apr 12 2019 Javier Martinez Canillas <javierm@redhat.com> - 15-8
+- Rebuild with correct target
+  Resolves: rhbz#1690270
+
+* Fri Apr 12 2019 Peter Jones <pjones@redhat.com> - 15-7
+- Rebuild in rhel-8.0.0-...
+  Resolves: rhbz#1690270
+
+* Thu Mar 14 2019 Peter Jones <pjones@redhat.com> - 15-6
+- Fix MoK mirroring issue which breaks kdump without intervention
+  Resolves: rhbz#1668966
+
 * Thu Jan 24 2019 Peter Jones <pjones@redhat.com> - 15-5
 - Rebuild for signing once again. If the signer actually works, then:
   Resolves: rhbz#1620941
