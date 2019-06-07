@@ -1,7 +1,8 @@
 # this is to make us only expand %%{dist} if we're on a modularity build.
 # it's 2 macros make vim's \c not put a brace at the end of the changelog.
 %global _dist %{expand:%{?_module_build:%%{?dist}}}
-%global dist %{expand:%%{_dist}}
+#%global dist %{expand:%%{_dist}}
+%global dist .el8
 
 Name:		shim
 Version:	15
@@ -19,8 +20,8 @@ ExcludeArch:	%{ix86}
 ExcludeArch:	%{arm}
 
 Source0:	shim.rpmmacros
-Source1:	secureboot.cer
-Source2:	securebootca.cer
+Source1:	centossecureboot001.crt
+Source2:	centos-ca-secureboot.der
 
 # keep these two lists of sources synched up arch-wise.  That is 0 and 10
 # match, 1 and 11 match, ...
@@ -106,6 +107,9 @@ install -m 0700 %{shimefi} $RPM_BUILD_ROOT%{efi_esp_dir}/shim.efi
 %endif
 
 %changelog
+* Fri Jun 07 2019 Fabian Arrotin <arrfab@centos.org> - 15-8
+- Rolled in CentOS Cert and shimx64.efi
+
 * Fri Apr 12 2019 Javier Martinez Canillas <javierm@redhat.com> - 15-8
 - Rebuild with correct target
   Resolves: rhbz#1690270
