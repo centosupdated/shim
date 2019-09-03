@@ -6,17 +6,19 @@ Summary:        First-stage UEFI bootloader
 License:        BSD
 URL:            http://www.codon.org.uk/~mjg59/shim/
 Source0:        https://github.com/mjg59/shim/releases/download/%{version}/shim-%{version}.tar.bz2
-Source1:        securebootca.cer
+#Source1:        centos.crt
 # currently here's what's in our dbx: # nothing.
 #Source2:       dbx-x64.esl
 #Source3:       dbx-aa64.esl
 Source4:        shim-find-debuginfo.sh
+Source5:	centos.esl
 
 Patch0001:      0001-Make-sure-that-MOK-variables-always-get-mirrored.patch
 Patch0002:      0002-mok-fix-the-mirroring-of-RT-variables.patch
 Patch0003:      0003-mok-consolidate-mirroring-code-in-a-helper-instead-o.patch
 Patch0004:      0004-Make-VLogError-behave-as-expected.patch
 Patch0005:      0005-Once-again-try-even-harder-to-get-binaries-without-t.patch
+Patch9999:      9999-Add-vendor-esl.patch
 
 BuildRequires: git openssl-devel openssl
 BuildRequires: pesign >= 0.106-1
@@ -133,12 +135,18 @@ fi
 if [ -f "%{SOURCE3}" ]; then
         MAKEFLAGS="$MAKEFLAGS VENDOR_DBX_FILE=%{SOURCE3}"
 fi
+if [ -f "%{SOURCE5}" ]; then
+	MAKEFLAGS="$MAKEFLAGS VENDOR_ESL_FILE=%{SOURCE5}"
+fi
 %else
 if [ -f "%{SOURCE1}" ]; then
         MAKEFLAGS="$MAKEFLAGS VENDOR_CERT_FILE=%{SOURCE1}"
 fi
 if [ -f "%{SOURCE2}" ]; then
         MAKEFLAGS="$MAKEFLAGS VENDOR_DBX_FILE=%{SOURCE2}"
+fi
+if [ -f "%{SOURCE5}" ]; then
+	MAKEFLAGS="$MAKEFLAGS VENDOR_ESL_FILE=%{SOURCE5}"
 fi
 %endif
 cd %{name}-%{version}-%{efiarch}
@@ -223,6 +231,10 @@ cd ../%{name}-%{version}-%{efiarch}
 %endif
 
 %changelog
+* Tue Sep 03 2019 Fabian Arrotin <arrfab@centos.org> - 15-5.el7.centos
+- Added 0001-Add-vendor-esl.patch (Patrick Uiterwijk)            
+- Rebuilt with combined centos.esl (so new and previous crt) 
+
 * Mon Mar 18 2019 Peter Jones <pjones@redhat.com> - 15-5
 - Fix a couple more things that are breaking reproducability, and thus
   breaking external review.
