@@ -18,6 +18,7 @@ Patch0002:      0002-mok-fix-the-mirroring-of-RT-variables.patch
 Patch0003:      0003-mok-consolidate-mirroring-code-in-a-helper-instead-o.patch
 Patch0004:      0004-Make-VLogError-behave-as-expected.patch
 Patch0005:      0005-Once-again-try-even-harder-to-get-binaries-without-t.patch
+Patch9998:      9998-MokListRT-Fatal.patch
 Patch9999:      9999-Add-vendor-esl.patch
 
 BuildRequires: git openssl-devel openssl
@@ -232,7 +233,8 @@ cd ../%{name}-%{version}-%{efiarch}
 
 %changelog
 * Tue Sep 03 2019 Fabian Arrotin <arrfab@centos.org> - 15-5.el7.centos
-- Added 0001-Add-vendor-esl.patch (Patrick Uiterwijk)            
+- Added 9999-Add-vendor-esl.patch (Patrick Uiterwijk)            
+- Added 9998-MokListRT-Fatal.patch (https://github.com/rhboot/shim/pull/157) (#15522)
 - Rebuilt with combined centos.esl (so new and previous crt) 
 
 * Mon Mar 18 2019 Peter Jones <pjones@redhat.com> - 15-5
