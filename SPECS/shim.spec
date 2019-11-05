@@ -1,12 +1,11 @@
 # this is to make us only expand %%{dist} if we're on a modularity build.
 # it's 2 macros make vim's \c not put a brace at the end of the changelog.
 %global _dist %{expand:%{?_module_build:%%{?dist}}}
-#%global dist %{expand:%%{_dist}}
-%global dist .el8
+%global dist %{expand:%%{_dist}}
 
 Name:		shim
 Version:	15
-Release:	8%{?dist}
+Release:	11%{?dist}
 Summary:	First-stage UEFI bootloader
 License:	BSD
 URL:		https://github.com/rhboot/shim/
@@ -20,8 +19,8 @@ ExcludeArch:	%{ix86}
 ExcludeArch:	%{arm}
 
 Source0:	shim.rpmmacros
-Source1:	centossecureboot001.crt
-Source2:	centos-ca-secureboot.der
+Source1:	secureboot.cer
+Source2:	securebootca.cer
 
 # keep these two lists of sources synched up arch-wise.  That is 0 and 10
 # match, 1 and 11 match, ...
@@ -107,16 +106,23 @@ install -m 0700 %{shimefi} $RPM_BUILD_ROOT%{efi_esp_dir}/shim.efi
 %endif
 
 %changelog
-* Fri Jun 07 2019 Fabian Arrotin <arrfab@centos.org> - 15-8
-- Rolled in CentOS Cert and shimx64.efi
+* Fri Jun 07 2019 Javier Martinez Canillas <javierm@redhat.com> - 15-11
+- Update the shim-unsigned-aarch64 version number
+  Related: rhbz#1715879
 
-* Fri Apr 12 2019 Javier Martinez Canillas <javierm@redhat.com> - 15-8
-- Rebuild with correct target
-  Resolves: rhbz#1690270
+* Fri Jun 07 2019 Javier Martinez Canillas <javierm@redhat.com> - 15-10
+- Add a gating.yaml file so the package can be properly gated
+  Related: rhbz#1681809
 
-* Fri Apr 12 2019 Peter Jones <pjones@redhat.com> - 15-7
-- Rebuild in rhel-8.0.0-...
-  Resolves: rhbz#1690270
+* Wed Jun 05 2019 Javier Martinez Canillas <javierm@redhat.com> - 15-9
+- Bump the NVR
+  Related: rhbz#1715879
+
+* Wed Jun 05 2019 Javier Martinez Canillas <javierm@redhat.com> - 15-7
+- Make EFI variable copying fatal only on secureboot enabled systems
+  Resolves: rhbz#1715879
+- Fix booting shim from an EFI shell using a relative path
+  Resolves: rhbz#1717061
 
 * Thu Mar 14 2019 Peter Jones <pjones@redhat.com> - 15-6
 - Fix MoK mirroring issue which breaks kdump without intervention
