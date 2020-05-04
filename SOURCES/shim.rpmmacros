@@ -13,7 +13,7 @@
 %global shimefix64 %{expand:%{SOURCE22}}
 #%%global shimefiarm %%{expand:%%{SOURCE23}
 
-%global shimveraa64 15-4.el8
+%global shimveraa64 15-2.el8
 %global shimveria32 15-2.el8
 %global shimverx64 15-2.el8
 #%%global shimverarm 15-1.el8
