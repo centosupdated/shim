@@ -5,7 +5,7 @@
 
 Name:		shim
 Version:	15
-Release:	11%{?dist}
+Release:	12%{?dist}
 Summary:	First-stage UEFI bootloader
 License:	BSD
 URL:		https://github.com/rhboot/shim/
@@ -106,6 +106,12 @@ install -m 0700 %{shimefi} $RPM_BUILD_ROOT%{efi_esp_dir}/shim.efi
 %endif
 
 %changelog
+* Thu Jun 11 2020 Javier Martinez Canillas <javierm@redhat.com> - 15-12
+- Fix firmware update bug in aarch64 caused by shim ignoring arguments
+  Resolves: rhbz#1830871
+- Fix a shim crash when attempting to netboot
+  Resolves: rhbz#1795654
+
 * Fri Jun 07 2019 Javier Martinez Canillas <javierm@redhat.com> - 15-11
 - Update the shim-unsigned-aarch64 version number
   Related: rhbz#1715879
