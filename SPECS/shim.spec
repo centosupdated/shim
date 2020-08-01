@@ -1,6 +1,6 @@
 Name:           shim
 Version:        15
-Release:        7%{?dist}
+Release:        8.el7
 Summary:        First-stage UEFI bootloader
 
 License:        BSD
@@ -75,6 +75,7 @@ Patch0059: 0059-Make-openssl-accept-the-right-set-of-KU-EKUs.patch
 Patch0060: 0060-Improve-debug-output-some.patch
 Patch0061: 0061-Also-use-a-config-table-to-mirror-mok-variables.patch
 Patch0062: 0062-Implement-lennysz-s-suggestions-for-MokListRT.patch
+Patch0063: 0063-hexdump.h-fix-arithmetic-error.patch
 
 BuildRequires: git openssl-devel openssl
 BuildRequires: pesign >= 0.106-1
@@ -281,6 +282,18 @@ cd ../%{name}-%{version}-%{efiarch}
 %endif
 
 %changelog
+* Thu Jul 30 2020 Peter Jones <pjones@redhat.com> - 15-8.el7
+- Fix a load-address-dependent forever loop.
+  Resolves: rhbz#1862045
+  Related: CVE-2020-10713
+  Related: CVE-2020-14308
+  Related: CVE-2020-14309
+  Related: CVE-2020-14310
+  Related: CVE-2020-14311
+  Related: CVE-2020-15705
+  Related: CVE-2020-15706
+  Related: CVE-2020-15707
+
 * Sat Jul 25 2020 Peter Jones <pjones@redhat.com> - 15-7
 - Implement Lenny's workaround.
   Related: CVE-2020-10713
