@@ -1,6 +1,6 @@
 Name:           shim
 Version:        15
-Release:        8.el7
+Release:        9.el7
 Summary:        First-stage UEFI bootloader
 
 License:        BSD
@@ -76,6 +76,8 @@ Patch0060: 0060-Improve-debug-output-some.patch
 Patch0061: 0061-Also-use-a-config-table-to-mirror-mok-variables.patch
 Patch0062: 0062-Implement-lennysz-s-suggestions-for-MokListRT.patch
 Patch0063: 0063-hexdump.h-fix-arithmetic-error.patch
+Patch0064: 0064-Fix-some-mokmanager-stuff.patch
+Patch0065: 0065-Fix-buffer-overrun-due-DEFAULT_LOADER-length-miscalc.patch
 
 BuildRequires: git openssl-devel openssl
 BuildRequires: pesign >= 0.106-1
@@ -282,6 +284,10 @@ cd ../%{name}-%{version}-%{efiarch}
 %endif
 
 %changelog
+* Wed Sep 09 2020 Peter Jones <pjones@redhat.com> - 15-9.el7
+- Fix an incorrect allocation size.
+  Related: rhbz#1875486
+
 * Thu Jul 30 2020 Peter Jones <pjones@redhat.com> - 15-8.el7
 - Fix a load-address-dependent forever loop.
   Resolves: rhbz#1862045
