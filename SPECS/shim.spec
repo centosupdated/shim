@@ -8,10 +8,12 @@ URL:            http://www.codon.org.uk/~mjg59/shim/
 Source0:        https://github.com/mjg59/shim/releases/download/%{version}/shim-%{version}.tar.bz2
 Source1:        shim-find-debuginfo.sh
 
-Source100:      db.aa64.esl
-Source101:      dbx.aa64.esl
-Source200:      db.x64.esl
-Source201:      dbx.x64.esl
+#Source100:      db.aa64.esl
+#Source101:      dbx.aa64.esl
+#Source200:      db.x64.esl
+#Source201:      dbx.x64.esl
+
+Source200:      centos.db.x64.esl
 
 Patch0001: 0001-Make-some-things-dprint-instead-of-console_print.patch
 Patch0002: 0002-Makefiles-ensure-m32-gets-propogated-to-our-gcc-para.patch
