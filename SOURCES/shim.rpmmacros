@@ -13,9 +13,9 @@
 %global shimefix64 %{expand:%{SOURCE22}}
 #%%global shimefiarm %%{expand:%%{SOURCE23}
 
-%global shimveraa64 15-6.el8
-%global shimveria32 15-9.el8
-%global shimverx64 15-9.el8
+%global shimveraa64 15-7.el8_1
+%global shimveria32 15.4-4.el8_1
+%global shimverx64 15.4-4.el8_1
 #%%global shimverarm 15-1.el8
 
 %global shimdiraa64 %{_datadir}/shim/%{shimveraa64}/aa64
