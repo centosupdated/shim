@@ -1,6 +1,6 @@
 Name:		shim
 Version:	15.5
-Release:	1.el8
+Release:	2.el8
 Summary:	First-stage UEFI bootloader
 License:	BSD
 URL:		https://github.com/rhboot/shim/
@@ -112,6 +112,13 @@ install -m 0700 %{shimefi} $RPM_BUILD_ROOT%{efi_esp_dir}/shim.efi
 %endif
 
 %changelog
+* Wed Apr 20 2022 Peter Jones <pjones@redhat.com> - 15.5-2.el8
+- Include the actual signed shim binaries.
+  Resolves: rhbz#1970632
+  Resolves: rhbz#1982071
+  Resolves: rhbz#2000946
+  Resolves: rhbz#2002265
+
 * Tue Apr 19 2022 Peter Jones <pjones@redhat.com> - 15.5-1
 - Update to shim-15.5
   Resolves: rhbz#1970632
