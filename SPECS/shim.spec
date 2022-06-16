@@ -1,6 +1,6 @@
 Name:		shim
-Version:	15.5
-Release:	2.el9
+Version:	15.6
+Release:	1.el9
 Summary:	First-stage UEFI bootloader
 License:	BSD
 URL:		https://github.com/rhboot/shim/
@@ -40,7 +40,7 @@ BuildRequires:	pesign >= 0.112-20.fc27
 # we can just BuildRequires that.
 %ifarch x86_64
 ## BuildRequires:	%% {unsignedx64} = %% {shimverx64}
-BuildRequires:	shim-unsigned-x64 = 15.5-1.el9
+BuildRequires:	shim-unsigned-x64 = 15.6-1.el9
 %endif
 %ifarch aarch64
 BuildRequires:	%{unsignedaa64} = %{shimveraa64}
@@ -104,6 +104,10 @@ install -m 0700 %{shimefi} $RPM_BUILD_ROOT%{efi_esp_dir}/shim.efi
 %endif
 
 %changelog
+* Mon Jun 06 2022 Peter Jones <pjones@redhat.com> - 15.6-1.el9
+- Update to shim-15.6
+  Resolves: CVE-2022-28737
+
 * Thu Apr 14 2022 Peter Jones <pjones@redhat.com> - 15.5-2.el9
 - Attempt to make aarch64 build.
   Related: rhbz#1932057
