@@ -1,0 +1,26 @@
+From 8b59b690613add728189897228e4dd888f8c9f16 Mon Sep 17 00:00:00 2001
+From: Peter Jones <pjones@redhat.com>
+Date: Thu, 4 Aug 2022 12:46:41 -0400
+Subject: [PATCH 03/13] Add a link to the test plan in the readme.
+
+It's been suggested that we should link to the test plan in the readme.
+This seems pretty reasonable to me, so here it is.
+
+Signed-off-by: Peter Jones <pjones@redhat.com>
+---
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/README.md b/README.md
+index ce6bad77264..60d51b65fa9 100644
+--- a/README.md
++++ b/README.md
+@@ -23,3 +23,5 @@ pub.cer and build with `make VENDOR_CERT_FILE=pub.cer`.
+ 
+ There are a couple of build options, and a couple of ways to customize the
+ build, described in [BUILDING](BUILDING).
++
++See the [test plan](testplan.txt), and file a ticket if anything fails!
+-- 
+2.37.1
+
