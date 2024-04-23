@@ -1,5 +1,5 @@
 Name:           shim
-Version:        15.6
+Version:        15.8
 Release:        3.el7
 Summary:        First-stage UEFI bootloader
 
@@ -8,6 +8,7 @@ URL:            https://github.com/rhboot/shim
 Source0:        https://github.com/rhboot/shim/releases/download/%{version}/shim-%{version}.tar.bz2
 Source1:        shim-find-debuginfo.sh
 Source2:        shim.patches
+Source3:        sbat.redhat.csv
 
 Source100:      db.aa64.esl
 Source101:      dbx.aa64.esl
@@ -17,6 +18,7 @@ Source201:      dbx.x64.esl
 %include %{SOURCE2}
 
 BuildRequires: binutils
+BuildRequires: dos2unix
 BuildRequires: gcc
 BuildRequires: git
 BuildRequires: efivar-devel efivar-libs
@@ -106,6 +108,8 @@ cd %{name}-%{version}-%{efiarch}
 git init
 git config user.email "example@example.com"
 git config user.name "rpmbuild -bp"
+echo 5914984a1ffeab841f482c791426d7ca9935a5e6 > commit
+cp %{SOURCE3} data/
 git add .
 git commit -a -q -m "%{version} baseline."
 git am --ignore-whitespace %{patches} </dev/null
@@ -120,6 +124,7 @@ cd %{name}-%{version}-ia32
 git init
 git config user.email "example@example.com"
 git config user.name "rpmbuild -bp"
+echo 5914984a1ffeab841f482c791426d7ca9935a5e6 > commit
 git add .
 git commit -a -q -m "%{version} baseline."
 git am --ignore-whitespace %{patches} </dev/null
@@ -129,20 +134,21 @@ git config --unset user.name
 
 %build
 COMMIT_ID=$(cat %{name}-%{version}-%{efiarch}/commit)
-MAKEFLAGS="RELEASE=%{release} ENABLE_HTTPBOOT=true COMMIT_ID=${COMMIT_ID}"
+MAKEFLAGS="RELEASE=%{release} ENABLE_HTTPBOOT=true COMMIT_ID=${COMMIT_ID} "
+MAKEFLAGS+="SBAT_AUTOMATIC_DATE=2023012900 "
 %ifarch aarch64
 if [ -s "%{SOURCE100}" ]; then
-        MAKEFLAGS="$MAKEFLAGS VENDOR_DB_FILE=%{SOURCE100}"
+        MAKEFLAGS="$MAKEFLAGS VENDOR_DB_FILE=%{SOURCE100} "
 fi
 if [ -s "%{SOURCE101}" ]; then
-        MAKEFLAGS="$MAKEFLAGS VENDOR_DBX_FILE=%{SOURCE101}"
+        MAKEFLAGS="$MAKEFLAGS VENDOR_DBX_FILE=%{SOURCE101} "
 fi
 %else
 if [ -s "%{SOURCE200}" ]; then
-        MAKEFLAGS="$MAKEFLAGS VENDOR_DB_FILE=%{SOURCE200}"
+        MAKEFLAGS="$MAKEFLAGS VENDOR_DB_FILE=%{SOURCE200} "
 fi
 if [ -s "%{SOURCE201}" ]; then
-        MAKEFLAGS="$MAKEFLAGS VENDOR_DBX_FILE=%{SOURCE201}"
+        MAKEFLAGS="$MAKEFLAGS VENDOR_DBX_FILE=%{SOURCE201} "
 fi
 %endif
 cd %{name}-%{version}-%{efiarch}
@@ -228,6 +234,18 @@ cd ../%{name}-%{version}-%{efiarch}
 %endif
 
 %changelog
+* Wed Feb 07 2024 Peter Jones <pjones@redhat.com> - 15.8-3.el7
+- Update to include vendor sbat data.
+  Resolves: RHEL-11254
+
+* Tue Feb 06 2024 Peter Jones <pjones@redhat.com> - 15.8-2.el7
+- Rebuild to fix the commit ident and MAKEFLAGS
+  Resolves: RHEL-11254
+
+* Wed Dec 06 2023 Peter Jones <pjones@redhat.com> - 15.8-1.el7
+- Update to shim-15.8 for CVE-2023-40547
+  Resolves: RHEL-11254
+
 * Wed Dec 07 2022 Peter Jones <pjones@redhat.com> - 15.6-3.el7
 - Patch to work around upstream issue #533
   Related: CVE-2020-14372

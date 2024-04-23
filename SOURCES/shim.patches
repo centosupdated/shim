@@ -1,14 +1,1 @@
-Patch0001: 0001-Make-SBAT-variable-payload-introspectable.patch
-Patch0002: 0002-Reference-MokListRT-instead-of-MokList.patch
-Patch0003: 0003-Add-a-link-to-the-test-plan-in-the-readme.patch
-Patch0004: 0004-Enable-TDX-measurement-to-RTMR-register.patch
-Patch0005: 0005-Discard-load-options-that-start-with-a-NUL.patch
-Patch0006: 0006-shim-Flush-the-memory-region-from-i-cache-before-exe.patch
-Patch0007: 0007-load_cert_file-Fix-stack-issue.patch
-Patch0008: 0008-load_cert_file-Use-EFI-RT-memory-function.patch
-Patch0009: 0009-Add-malign-double-to-IA32-compiler-flags.patch
-Patch0010: 0010-pe-Fix-image-section-entry-point-validation.patch
-Patch0011: 0011-make-archive-Build-reproducible-tarball.patch
-Patch0012: 0012-mok-remove-MokListTrusted-from-PCR-7.patch
-Patch0013: 0013-CryptoPkg-BaseCryptLib-fix-NULL-dereference.patch
-Patch0014: 0014-Make-sbat_var.S-parse-right-with-buggy-gcc-binutils.patch
+Patch0001: 0001-dos2unix-fix-flags-for-RHEL-7.patch
